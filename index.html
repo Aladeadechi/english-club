@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Club Anglais — Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f14;
+    --surface: #18181f;
+    --surface2: #1f1f29;
+    --border: rgba(255,255,255,.07);
+    --text: #e8e8ec;
+    --text2: #9a9aa8;
+    --muted: #6b6b7a;
+    --accent: #c8a45e;
+    --accent2: #e8c97a;
+    --accent-glow: rgba(200,164,94,.15);
+    --success: #4ade80;
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px 16px 60px;
+    position: relative;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: -40%; left: -20%;
+    width: 80vw; height: 80vw;
+    background: radial-gradient(circle, rgba(200,164,94,.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .wrapper {
+    width: 100%;
+    max-width: 620px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---- Language toggle ---- */
+  .lang-bar {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 4px;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .lang-btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 100px;
+    background: transparent;
+    color: var(--text2);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .25s;
+    font-family: inherit;
+  }
+  .lang-btn.active {
+    background: var(--accent);
+    color: #000;
+  }
+
+  /* ---- Hero ---- */
+  .hero {
+    text-align: center;
+    margin-bottom: 32px;
+    animation: fadeUp .6s ease;
+  }
+  .hero .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(200,164,94,.2);
+    color: var(--accent2);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #fff 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero .sub {
+    color: var(--text2);
+    font-size: 15px;
+    font-weight: 300;
+  }
+
+  /* ---- Progress ring (bottom-right) ---- */
+  .progress-ring-wrap {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 200;
+    width: 56px; height: 56px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    backdrop-filter: blur(12px);
+    background: rgba(24,24,31,.9);
+  }
+  .ring-svg {
+    position: absolute;
+    width: 56px; height: 56px;
+    transform: rotate(-90deg);
+  }
+  .ring-bg {
+    fill: none;
+    stroke: var(--surface2);
+    stroke-width: 3;
+  }
+  .ring-fill {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset .4s ease, stroke .4s ease;
+  }
+  .ring-pct {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent2);
+    z-index: 1;
+  }
+
+  /* ---- Validation ---- */
+  .error-msg {
+    display: none;
+    font-size: 12px;
+    color: #ff6b6b;
+    margin-top: 5px;
+    font-weight: 500;
+  }
+  .field.has-error input { border-color: #ff6b6b !important; }
+  .field.has-error .error-msg { display: block; }
+  input.valid { border-color: var(--success) !important; }
+
+  /* ---- Sections ---- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+    animation: fadeUp .5s ease both;
+    transition: border-color .3s;
+  }
+  .card:hover { border-color: rgba(200,164,94,.2); }
+  .card-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px; height: 30px;
+    background: var(--accent-glow);
+    color: var(--accent2);
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .card-desc {
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 18px;
+  }
+
+  /* ---- Fields ---- */
+  .field { margin-bottom: 16px; }
+  .field:last-child { margin-bottom: 0; }
+  label.field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text2);
+    margin-bottom: 7px;
+    letter-spacing: .3px;
+  }
+  input[type=text], input[type=number], select, textarea {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+    transition: all .25s;
+  }
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--surface2) inset !important;
+    -webkit-text-fill-color: var(--text) !important;
+    caret-color: var(--text);
+    border-color: var(--border) !important;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+  input::placeholder, textarea::placeholder { color: var(--muted); }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  .phone-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+  }
+  .phone-prefix {
+    padding: 13px 14px;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-right: none;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+    color: var(--accent2);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .phone-input {
+    flex: 1;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0 !important;
+  }
+  select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239a9aa8' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; cursor: pointer; }
+  select option { background: var(--surface); color: var(--text); }
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* ---- Choices (radio/checkbox) ---- */
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all .25s;
+    font-size: 14px;
+    user-select: none;
+  }
+  .choice:hover { border-color: rgba(200,164,94,.3); background: rgba(200,164,94,.04); }
+  .choice input { display: none; }
+  .choice .tick {
+    width: 22px; height: 22px;
+    border: 2px solid var(--muted);
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .25s;
+  }
+  .choice.radio .tick { border-radius: 50%; }
+  .choice input:checked ~ .tick {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .choice input:checked ~ .tick::after {
+    content: '';
+    width: 10px; height: 10px;
+    background: #000;
+    border-radius: 50%;
+  }
+  .choice.radio input:checked ~ .tick::after { border-radius: 50%; }
+  .choice:not(.radio) input:checked ~ .tick::after {
+    width: 6px; height: 10px;
+    border: solid #000;
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg) translate(-1px,-1px);
+    background: none;
+    border-radius: 0;
+  }
+  .choice input:checked ~ .label-text { color: var(--text); font-weight: 500; }
+  .choice .label-text { color: var(--text2); transition: color .2s; }
+
+  /* ---- Priority grid ---- */
+  .priority-grid { display: flex; flex-direction: column; gap: 6px; }
+  .priority-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .priority-label { flex: 1; font-size: 14px; font-weight: 500; }
+  .priority-opts { display: flex; gap: 6px; }
+  .popt {
+    width: 34px; height: 34px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    transition: all .2s;
+    background: transparent;
+    font-family: inherit;
+  }
+  .popt:hover { border-color: var(--accent); color: var(--accent); }
+  .popt.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+  }
+
+  /* ---- Submit ---- */
+  .submit-wrap { margin-top: 24px; animation: fadeUp .5s .2s ease both; }
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #000;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .25s;
+    letter-spacing: .3px;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(200,164,94,.25); }
+  .submit-btn:active { transform: translateY(0); }
+
+  /* ---- Success ---- */
+  .success {
+    display: none;
+    text-align: center;
+    padding: 60px 24px;
+    animation: fadeUp .5s ease;
+  }
+  .success .check {
+    width: 72px; height: 72px;
+    background: var(--accent-glow);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 32px;
+  }
+  .success h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #fff, var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .success p { color: var(--text2); font-size: 15px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media(max-width:420px) {
+    .hero h1 { font-size: 24px; }
+    .card { padding: 18px; }
+  }
+
+  [data-lang] { transition: opacity .3s; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="lang-bar">
+    <button class="lang-btn active" onclick="setLang('fr')" id="btn-fr">🇫🇷 Français</button>
+    <button class="lang-btn" onclick="setLang('en')" id="btn-en">🇬🇧 English</button>
+  </div>
+
+  <div class="hero">
+    <div class="badge">
+      <span data-lang="fr">Formulaire d'inscription</span>
+      <span data-lang="en" style="display:none">Registration Form</span>
+    </div>
+    <h1 data-lang="fr">Club Anglais</h1>
+    <h1 data-lang="en" style="display:none">English Club</h1>
+    <p class="sub" data-lang="fr">Quelques minutes pour mieux vous connaître</p>
+    <p class="sub" data-lang="en" style="display:none">A few minutes to know you better</p>
+  </div>
+
+  <div class="progress-ring-wrap">
+    <svg class="ring-svg" viewBox="0 0 56 56">
+      <circle class="ring-bg" cx="28" cy="28" r="24"/>
+      <circle class="ring-fill" id="ringFill" cx="28" cy="28" r="24"/>
+    </svg>
+    <span class="ring-pct" id="ringPct">0%</span>
+  </div>
+
+  <form id="form" action="https://formspree.io/f/xpwdqjdl" method="POST">
+
+    <!-- 1. Infos -->
+    <div class="card" style="animation-delay:.1s">
+      <div class="card-num">1</div>
+      <div class="card-title" data-lang="fr">Informations générales</div>
+      <div class="card-title" data-lang="en" style="display:none">General Information</div>
+      <div class="card-desc" data-lang="fr">Qui êtes-vous ?</div>
+      <div class="card-desc" data-lang="en" style="display:none">Who are you?</div>
+      <div style="display:flex;gap:12px">
+        <div class="field" style="flex:1">
+          <label class="field-label" data-lang="fr">Prénom *</label>
+          <label class="field-label" data-lang="en" style="display:none">First Name *</label>
+          <input type="text" name="prenom" required data-ph-fr="Ex: Jean" data-ph-en="Ex: John" placeholder="Ex: Jean">
+          <div class="error-msg" data-lang="fr">Prénom invalide (2-50 caractères, lettres uniquement)</div>
+          <div class="error-msg" data-lang="en" style="display:none">Invalid first name (2-50 chars, letters only)</div>
+        </div>
+        <div class="field" style="flex:1">
+          <label class="field-label" data-lang="fr">Nom *</label>
+          <label class="field-label" data-lang="en" style="display:none">Last Name *</label>
+          <input type="text" name="nom" required data-ph-fr="Ex: Dupont" data-ph-en="Ex: Doe" placeholder="Ex: Dupont">
+          <div class="error-msg" data-lang="fr">Nom invalide (2-50 caractères, lettres uniquement)</div>
+          <div class="error-msg" data-lang="en" style="display:none">Invalid last name (2-50 chars, letters only)</div>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" data-lang="fr">Numéro WhatsApp *</label>
+        <label class="field-label" data-lang="en" style="display:none">WhatsApp Number *</label>
+        <div class="phone-wrap">
+          <div class="phone-prefix">🇧🇯 +229</div>
+          <input type="text" id="phoneInput" name="numero_local" class="phone-input"
+                 inputmode="numeric" maxlength="11"
+                 placeholder="XX XX XX XX">
+          <input type="hidden" name="numero" id="fullPhone">
+        </div>
+        <div class="error-msg" data-lang="fr">Numéro invalide — 8 chiffres requis (ex : 97 00 00 00)</div>
+        <div class="error-msg" data-lang="en" style="display:none">Invalid number — 8 digits required (ex: 97 00 00 00)</div>
+      </div>
+      <div class="field">
+        <label class="field-label" data-lang="fr">Email *</label>
+        <label class="field-label" data-lang="en" style="display:none">Email *</label>
+        <input type="text" name="email" required inputmode="email" autocomplete="email"
+               data-ph-fr="Ex: jean@email.com" data-ph-en="Ex: john@email.com"
+               placeholder="Ex: jean@email.com">
+        <div class="error-msg" data-lang="fr">Email invalide (ex: nom@domaine.com)</div>
+        <div class="error-msg" data-lang="en" style="display:none">Invalid email (ex: name@domain.com)</div>
+      </div>
+    </div>
+
+    <!-- 2. Niveau & Progression -->
+    <div class="card" style="animation-delay:.15s">
+      <div class="card-num">2</div>
+      <div class="card-title" data-lang="fr">Niveau & Objectif de progression</div>
+      <div class="card-title" data-lang="en" style="display:none">Level & Progression Goal</div>
+      <div class="card-desc" data-lang="fr">Votre point de départ, votre cible et votre délai</div>
+      <div class="card-desc" data-lang="en" style="display:none">Your starting point, your target and your deadline</div>
+
+      <div class="field">
+        <label class="field-label" data-lang="fr">Niveau actuel *</label>
+        <label class="field-label" data-lang="en" style="display:none">Current level *</label>
+        <div class="choices">
+          <label class="choice radio"><input type="radio" name="niveau" value="A1" required><span class="tick"></span><span class="label-text" data-lang="fr">A1 — Débutant (quelques mots)</span><span class="label-text" data-lang="en" style="display:none">A1 — Beginner (few words)</span></label>
+          <label class="choice radio"><input type="radio" name="niveau" value="A2"><span class="tick"></span><span class="label-text" data-lang="fr">A2 — Élémentaire (phrases simples)</span><span class="label-text" data-lang="en" style="display:none">A2 — Elementary (simple sentences)</span></label>
+          <label class="choice radio"><input type="radio" name="niveau" value="B1"><span class="tick"></span><span class="label-text" data-lang="fr">B1 — Intermédiaire (voyager, raconter)</span><span class="label-text" data-lang="en" style="display:none">B1 — Intermediate (travel, narrate)</span></label>
+          <label class="choice radio"><input type="radio" name="niveau" value="B2"><span class="tick"></span><span class="label-text" data-lang="fr">B2 — Avancé (aisance, textes complexes)</span><span class="label-text" data-lang="en" style="display:none">B2 — Upper intermediate (fluency, complex texts)</span></label>
+          <label class="choice radio"><input type="radio" name="niveau" value="C1C2"><span class="tick"></span><span class="label-text" data-lang="fr">C1/C2 — Expert (perfectionnement)</span><span class="label-text" data-lang="en" style="display:none">C1/C2 — Expert (refinement)</span></label>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:18px">
+        <label class="field-label" data-lang="fr">Niveau souhaité *</label>
+        <label class="field-label" data-lang="en" style="display:none">Target level *</label>
+        <select name="niveau_cible">
+          <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
+          <option value="A2">A2 — Élémentaire</option>
+          <option value="B1">B1 — Intermédiaire</option>
+          <option value="B2">B2 — Avancé</option>
+          <option value="C1">C1 — Courant</option>
+          <option value="C2">C2 — Maîtrise complète</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field-label" data-lang="fr">Dans quel délai ? *</label>
+        <label class="field-label" data-lang="en" style="display:none">Target timeframe? *</label>
+        <select name="delai">
+          <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
+          <option value="3mois" data-lang="fr">3 mois</option>
+          <option value="3mois" data-lang="en" style="display:none">3 months</option>
+          <option value="6mois" data-lang="fr">6 mois</option>
+          <option value="6mois" data-lang="en" style="display:none">6 months</option>
+          <option value="1an" data-lang="fr">1 an</option>
+          <option value="1an" data-lang="en" style="display:none">1 year</option>
+          <option value="2ans" data-lang="fr">2 ans</option>
+          <option value="2ans" data-lang="en" style="display:none">2 years</option>
+          <option value="sanslimite" data-lang="fr">Sans délai précis</option>
+          <option value="sanslimite" data-lang="en" style="display:none">No specific deadline</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 3. Objectifs -->
+    <div class="card" style="animation-delay:.2s">
+      <div class="card-num">3</div>
+      <div class="card-title" data-lang="fr">Pourquoi apprendre l'anglais ?</div>
+      <div class="card-title" data-lang="en" style="display:none">Why learn English?</div>
+      <div class="card-desc" data-lang="fr">Plusieurs choix possibles</div>
+      <div class="card-desc" data-lang="en" style="display:none">Select all that apply</div>
+      <div class="choices">
+        <label class="choice"><input type="checkbox" name="objectifs" value="Etudes"><span class="tick"></span><span class="label-text" data-lang="fr">📚 Études / examens</span><span class="label-text" data-lang="en" style="display:none">📚 Studies / exams</span></label>
+        <label class="choice"><input type="checkbox" name="objectifs" value="Travail"><span class="tick"></span><span class="label-text" data-lang="fr">💼 Travail / carrière</span><span class="label-text" data-lang="en" style="display:none">💼 Work / career</span></label>
+        <label class="choice"><input type="checkbox" name="objectifs" value="Voyager"><span class="tick"></span><span class="label-text" data-lang="fr">✈️ Voyager / expatriation</span><span class="label-text" data-lang="en" style="display:none">✈️ Travel / relocation</span></label>
+        <label class="choice"><input type="checkbox" name="objectifs" value="Culture"><span class="tick"></span><span class="label-text" data-lang="fr">🎬 Culture (films, musique, VO)</span><span class="label-text" data-lang="en" style="display:none">🎬 Culture (movies, music, VO)</span></label>
+        <label class="choice"><input type="checkbox" name="objectifs" value="Communiquer"><span class="tick"></span><span class="label-text" data-lang="fr">💬 Communiquer avec des étrangers</span><span class="label-text" data-lang="en" style="display:none">💬 Communicate with foreigners</span></label>
+        <label class="choice"><input type="checkbox" name="objectifs" value="Confiance"><span class="tick"></span><span class="label-text" data-lang="fr">🧠 Défi personnel / confiance</span><span class="label-text" data-lang="en" style="display:none">🧠 Personal challenge / confidence</span></label>
+      </div>
+    </div>
+
+    <!-- 4. Compétences -->
+    <div class="card" style="animation-delay:.25s">
+      <div class="card-num">4</div>
+      <div class="card-title" data-lang="fr">Compétences — priorités</div>
+      <div class="card-title" data-lang="en" style="display:none">Skills — priorities</div>
+      <div class="card-desc" data-lang="fr">Classez 1 à 4 (1 = plus important)</div>
+      <div class="card-desc" data-lang="en" style="display:none">Rank 1 to 4 (1 = most important)</div>
+      <div class="priority-grid">
+        <div class="priority-row"><span class="priority-label">🎧 <span data-lang="fr">Listening</span><span data-lang="en" style="display:none">Listening</span></span><div class="priority-opts"><button type="button" class="popt" data-skill="listening" data-val="1">1</button><button type="button" class="popt" data-skill="listening" data-val="2">2</button><button type="button" class="popt" data-skill="listening" data-val="3">3</button><button type="button" class="popt" data-skill="listening" data-val="4">4</button></div></div>
+        <div class="priority-row"><span class="priority-label">📖 <span data-lang="fr">Reading</span><span data-lang="en" style="display:none">Reading</span></span><div class="priority-opts"><button type="button" class="popt" data-skill="reading" data-val="1">1</button><button type="button" class="popt" data-skill="reading" data-val="2">2</button><button type="button" class="popt" data-skill="reading" data-val="3">3</button><button type="button" class="popt" data-skill="reading" data-val="4">4</button></div></div>
+        <div class="priority-row"><span class="priority-label">🗣️ <span data-lang="fr">Speaking</span><span data-lang="en" style="display:none">Speaking</span></span><div class="priority-opts"><button type="button" class="popt" data-skill="speaking" data-val="1">1</button><button type="button" class="popt" data-skill="speaking" data-val="2">2</button><button type="button" class="popt" data-skill="speaking" data-val="3">3</button><button type="button" class="popt" data-skill="speaking" data-val="4">4</button></div></div>
+        <div class="priority-row"><span class="priority-label">✍️ <span data-lang="fr">Writing</span><span data-lang="en" style="display:none">Writing</span></span><div class="priority-opts"><button type="button" class="popt" data-skill="writing" data-val="1">1</button><button type="button" class="popt" data-skill="writing" data-val="2">2</button><button type="button" class="popt" data-skill="writing" data-val="3">3</button><button type="button" class="popt" data-skill="writing" data-val="4">4</button></div></div>
+      </div>
+      <input type="hidden" name="prio_listening" id="prio_listening">
+      <input type="hidden" name="prio_reading" id="prio_reading">
+      <input type="hidden" name="prio_speaking" id="prio_speaking">
+      <input type="hidden" name="prio_writing" id="prio_writing">
+    </div>
+
+    <!-- 5. Style -->
+    <div class="card" style="animation-delay:.3s">
+      <div class="card-num">5</div>
+      <div class="card-title" data-lang="fr">Style d'apprentissage</div>
+      <div class="card-title" data-lang="en" style="display:none">Learning style</div>
+      <div class="card-desc" data-lang="fr">Comment apprenez-vous le mieux ?</div>
+      <div class="card-desc" data-lang="en" style="display:none">How do you learn best?</div>
+      <div class="choices">
+        <label class="choice"><input type="checkbox" name="style" value="Visuel"><span class="tick"></span><span class="label-text" data-lang="fr">👁️ Visuel (images, vidéos)</span><span class="label-text" data-lang="en" style="display:none">👁️ Visual (images, videos)</span></label>
+        <label class="choice"><input type="checkbox" name="style" value="Auditif"><span class="tick"></span><span class="label-text" data-lang="fr">👂 Auditif (podcasts, audio)</span><span class="label-text" data-lang="en" style="display:none">👂 Auditory (podcasts, audio)</span></label>
+        <label class="choice"><input type="checkbox" name="style" value="Pratique"><span class="tick"></span><span class="label-text" data-lang="fr">✋ Pratique (exercices, jeux de rôle)</span><span class="label-text" data-lang="en" style="display:none">✋ Hands-on (exercises, role-play)</span></label>
+        <label class="choice"><input type="checkbox" name="style" value="Lecture"><span class="tick"></span><span class="label-text" data-lang="fr">📝 Lecture / notes</span><span class="label-text" data-lang="en" style="display:none">📝 Reading / notes</span></label>
+        <label class="choice"><input type="checkbox" name="style" value="Social"><span class="tick"></span><span class="label-text" data-lang="fr">👥 Social (groupe, discussion)</span><span class="label-text" data-lang="en" style="display:none">👥 Social (group, discussion)</span></label>
+        <label class="choice"><input type="checkbox" name="style" value="Autonome"><span class="tick"></span><span class="label-text" data-lang="fr">🧍 Autonome (seul, à mon rythme)</span><span class="label-text" data-lang="en" style="display:none">🧍 Self-paced (alone)</span></label>
+      </div>
+    </div>
+
+    <!-- 6. Expérience -->
+    <div class="card" style="animation-delay:.35s">
+      <div class="card-num">6</div>
+      <div class="card-title" data-lang="fr">Expérience</div>
+      <div class="card-title" data-lang="en" style="display:none">Experience</div>
+      <div class="field">
+        <label class="field-label" data-lang="fr">Temps d'étude de l'anglais</label>
+        <label class="field-label" data-lang="en" style="display:none">Time studied English</label>
+        <select name="duree">
+          <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
+          <option value="-1an"><span data-lang="fr">Moins de 1 an</span><span data-lang="en" style="display:none">Less than 1 year</span></option>
+          <option value="1-3ans"><span data-lang="fr">1 à 3 ans</span><span data-lang="en" style="display:none">1 to 3 years</span></option>
+          <option value="3-5ans"><span data-lang="fr">3 à 5 ans</span><span data-lang="en" style="display:none">3 to 5 years</span></option>
+          <option value="+5ans"><span data-lang="fr">Plus de 5 ans</span><span data-lang="en" style="display:none">More than 5 years</span></option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label" data-lang="fr">Où avez-vous étudié ?</label>
+        <label class="field-label" data-lang="en" style="display:none">Where did you study?</label>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="ou_etude" value="Ecole"><span class="tick"></span><span class="label-text">🏫 <span data-lang="fr">École</span><span data-lang="en" style="display:none">School</span></span></label>
+          <label class="choice"><input type="checkbox" name="ou_etude" value="Cours"><span class="tick"></span><span class="label-text">👨‍🏫 <span data-lang="fr">Cours / en ligne</span><span data-lang="en" style="display:none">Classes / online</span></span></label>
+          <label class="choice"><input type="checkbox" name="ou_etude" value="Applis"><span class="tick"></span><span class="label-text">📱 <span data-lang="fr">Applis</span><span data-lang="en" style="display:none">Apps</span></span></label>
+          <label class="choice"><input type="checkbox" name="ou_etude" value="VO"><span class="tick"></span><span class="label-text">📺 <span data-lang="fr">Séries / VO</span><span data-lang="en" style="display:none">Series / VO</span></span></label>
+          <label class="choice"><input type="checkbox" name="ou_etude" value="Voyage"><span class="tick"></span><span class="label-text">🌍 <span data-lang="fr">Voyage</span><span data-lang="en" style="display:none">Travel</span></span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Disponibilité -->
+    <div class="card" style="animation-delay:.4s">
+      <div class="card-num">7</div>
+      <div class="card-title" data-lang="fr">Disponibilité</div>
+      <div class="card-title" data-lang="en" style="display:none">Availability</div>
+      <div class="field">
+        <label class="field-label" data-lang="fr">Temps par semaine</label>
+        <label class="field-label" data-lang="en" style="display:none">Time per week</label>
+        <select name="temps">
+          <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
+          <option value="1-2h"><span data-lang="fr">1 à 2 heures</span><span data-lang="en" style="display:none">1 to 2 hours</span></option>
+          <option value="3-5h"><span data-lang="fr">3 à 5 heures</span><span data-lang="en" style="display:none">3 to 5 hours</span></option>
+          <option value="5-10h"><span data-lang="fr">5 à 10 heures</span><span data-lang="en" style="display:none">5 to 10 hours</span></option>
+          <option value="+10h"><span data-lang="fr">Plus de 10 heures</span><span data-lang="en" style="display:none">More than 10 hours</span></option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label" data-lang="fr">Quand ?</label>
+        <label class="field-label" data-lang="en" style="display:none">When?</label>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="quand" value="Semaine"><span class="tick"></span><span class="label-text">📅 <span data-lang="fr">En semaine</span><span data-lang="en" style="display:none">Weekdays</span></span></label>
+          <label class="choice"><input type="checkbox" name="quand" value="Weekend"><span class="tick"></span><span class="label-text">🗓️ <span data-lang="fr">Week-end</span><span data-lang="en" style="display:none">Weekend</span></span></label>
+          <label class="choice"><input type="checkbox" name="quand" value="Les deux"><span class="tick"></span><span class="label-text">✅ <span data-lang="fr">Les deux</span><span data-lang="en" style="display:none">Both</span></span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Attentes -->
+    <div class="card" style="animation-delay:.45s">
+      <div class="card-num">8</div>
+      <div class="card-title" data-lang="fr">Attentes envers le club</div>
+      <div class="card-title" data-lang="en" style="display:none">Expectations from the club</div>
+      <div class="card-desc" data-lang="fr">Que voulez-vous y trouver ?</div>
+      <div class="card-desc" data-lang="en" style="display:none">What do you want to find there?</div>
+      <div class="choices">
+        <label class="choice"><input type="checkbox" name="attentes" value="Conversation"><span class="tick"></span><span class="label-text">🗣️ <span data-lang="fr">Conversation</span><span data-lang="en" style="display:none">Conversation</span></span></label>
+        <label class="choice"><input type="checkbox" name="attentes" value="Grammaire"><span class="tick"></span><span class="label-text">📐 <span data-lang="fr">Grammaire</span><span data-lang="en" style="display:none">Grammar</span></span></label>
+        <label class="choice"><input type="checkbox" name="attentes" value="Comprehension"><span class="tick"></span><span class="label-text">🎧 <span data-lang="fr">Compréhension</span><span data-lang="en" style="display:none">Comprehension</span></span></label>
+        <label class="choice"><input type="checkbox" name="attentes" value="Corrections"><span class="tick"></span><span class="label-text">✅ <span data-lang="fr">Corrections</span><span data-lang="en" style="display:none">Corrections</span></span></label>
+        <label class="choice"><input type="checkbox" name="attentes" value="Ressources"><span class="tick"></span><span class="label-text">📚 <span data-lang="fr">Ressources</span><span data-lang="en" style="display:none">Resources</span></span></label>
+        <label class="choice"><input type="checkbox" name="attentes" value="Débats"><span class="tick"></span><span class="label-text">💡 <span data-lang="fr">Débats</span><span data-lang="en" style="display:none">Debates</span></span></label>
+        <label class="choice"><input type="checkbox" name="attentes" value="Jeux"><span class="tick"></span><span class="label-text">🎮 <span data-lang="fr">Jeux</span><span data-lang="en" style="display:none">Games</span></span></label>
+      </div>
+    </div>
+
+    <!-- 9. Blocage -->
+    <div class="card" style="animation-delay:.5s">
+      <div class="card-num">9</div>
+      <div class="card-title" data-lang="fr">Votre plus grand blocage</div>
+      <div class="card-title" data-lang="en" style="display:none">Your biggest struggle</div>
+      <div class="card-desc" data-lang="fr">En une phrase</div>
+      <div class="card-desc" data-lang="en" style="display:none">In one sentence</div>
+      <div class="field">
+        <textarea name="blocage" data-ph-fr="Ex: J'ai peur de parler, je comprends rien à l'oral..." data-ph-en="Ex: I'm afraid to speak, I don't understand listening..." placeholder="Ex: J'ai peur de parler, je comprends rien à l'oral..."></textarea>
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <button type="submit" class="submit-btn" data-lang="fr">📩 Envoyer mon inscription</button>
+      <button type="submit" class="submit-btn" data-lang="en" style="display:none">📩 Submit my registration</button>
+    </div>
+  </form>
+
+  <div class="success" id="success">
+    <div class="check">✓</div>
+    <h2 data-lang="fr">Merci !</h2>
+    <h2 data-lang="en" style="display:none">Thank you!</h2>
+    <p data-lang="fr">Votre inscription est envoyée.<br>On vous contacte bientôt sur WhatsApp.</p>
+    <p data-lang="en" style="display:none">Your registration is sent.<br>We'll contact you on WhatsApp soon.</p>
+  </div>
+</div>
+
+<script>
+// ---- Language ----
+function setLang(l) {
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    el.style.display = (el.dataset.lang === l) ? '' : 'none';
+  });
+  document.getElementById('btn-fr').classList.toggle('active', l==='fr');
+  document.getElementById('btn-en').classList.toggle('active', l==='en');
+  document.querySelectorAll('[data-ph-fr]').forEach(el => {
+    el.placeholder = l==='fr' ? el.dataset.phFr : el.dataset.phEn;
+  });
+  document.querySelectorAll('select option').forEach(opt => {
+    const fr = opt.querySelector('[data-lang="fr"]');
+    const en = opt.querySelector('[data-lang="en"]');
+    if(fr && en) opt.textContent = (l==='fr'?fr.textContent:en.textContent);
+  });
+}
+
+// ---- Priority ----
+document.querySelectorAll('.popt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const s = btn.dataset.skill;
+    document.querySelectorAll(`.popt[data-skill="${s}"]`).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    document.getElementById('prio_'+s).value = btn.dataset.val;
+    updateProgress();
+  });
+});
+
+// ---- Phone (auto-format XX XX XX XX, digits only) ----
+const phoneInput = document.getElementById('phoneInput');
+const fullPhone  = document.getElementById('fullPhone');
+
+phoneInput.addEventListener('keydown', (e) => {
+  if([8, 46, 9, 27, 13, 37, 38, 39, 40, 35, 36].includes(e.keyCode)) return;
+  if(!/^[0-9]$/.test(e.key)) e.preventDefault();
+});
+
+phoneInput.addEventListener('paste', (e) => {
+  const paste = (e.clipboardData || window.clipboardData).getData('text');
+  if(!/^\d[\d\s]*$/.test(paste)) e.preventDefault();
+});
+
+phoneInput.addEventListener('input', () => {
+  let digits = phoneInput.value.replace(/\D/g, '').slice(0, 8);
+  let formatted = digits.replace(/(\d{2})(?=\d)/g, '$1 ').trim();
+  if(formatted !== phoneInput.value) phoneInput.value = formatted;
+  fullPhone.value = digits.length === 8 ? '+229' + digits : '';
+  validatePhone();
+  updateProgress();
+});
+
+function validatePhone() {
+  const field = phoneInput.closest('.field');
+  field.classList.remove('has-error');
+  phoneInput.classList.remove('valid');
+  if(phoneInput.value.trim() === '') return;
+  if(isValidPhone()) phoneInput.classList.add('valid');
+  else field.classList.add('has-error');
+}
+
+function isValidPhone() {
+  return phoneInput.value.replace(/\D/g, '').length === 8;
+}
+
+// ---- Progress ring ----
+const RING_R = 24;
+const RING_CIRC = 2 * Math.PI * RING_R;
+const ringFill = document.getElementById('ringFill');
+ringFill.setAttribute('stroke-dasharray', RING_CIRC);
+ringFill.style.strokeDashoffset = RING_CIRC;
+
+function updateProgress() {
+  const total = 9;
+  let filled = 0;
+  if(isValidName('prenom') && isValidName('nom') && isValidPhone() && isValidEmail()) filled++;
+  if(document.querySelector('input[name="niveau"]:checked') &&
+     document.querySelector('select[name="niveau_cible"]').value &&
+     document.querySelector('select[name="delai"]').value) filled++;
+  if(document.querySelectorAll('input[name="objectifs"]:checked').length) filled++;
+  if(document.querySelectorAll('.popt.selected').length === 4) filled++;
+  if(document.querySelectorAll('input[name="style"]:checked').length) filled++;
+  if(document.querySelector('select[name="duree"]').value) filled++;
+  if(document.querySelector('select[name="temps"]').value) filled++;
+  if(document.querySelectorAll('input[name="attentes"]:checked').length) filled++;
+  if(document.querySelector('textarea[name="blocage"]').value.trim().length >= 5) filled++;
+  const pct = Math.min(100, Math.round((filled/total)*100));
+  document.getElementById('ringPct').textContent = pct+'%';
+  ringFill.style.strokeDashoffset = RING_CIRC - (pct / 100) * RING_CIRC;
+
+  let ringColor;
+  if      (pct === 0)   ringColor = 'var(--muted)';
+  else if (pct < 34)    ringColor = '#ff6b6b';
+  else if (pct < 67)    ringColor = '#f59e0b';
+  else if (pct < 100)   ringColor = '#3b82f6';
+  else                  ringColor = '#4ade80';
+  ringFill.style.stroke = ringColor;
+  document.getElementById('ringPct').style.color = ringColor;
+}
+
+// ---- Validation ----
+function isValidName(name) {
+  const v = document.querySelector('input[name="'+name+'"]').value.trim();
+  if(v.length < 2 || v.length > 50) return false;
+  return /^[a-zA-ZÀ-ÿ]([a-zA-ZÀ-ÿ'\-\s]*[a-zA-ZÀ-ÿ])?$/.test(v);
+}
+function isValidEmail() {
+  const v = document.querySelector('input[name="email"]').value.trim();
+  if(v.length < 6 || v.length > 254) return false;
+  const re = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9\-]+(\.[a-zA-Z0-9\-]+)*\.[a-zA-Z]{2,5}$/;
+  if(!re.test(v)) return false;
+  const local = v.split('@')[0];
+  if(local.includes('..') || local.startsWith('.') || local.endsWith('.')) return false;
+  const domain = v.split('@')[1];
+  if(domain.startsWith('-') || domain.endsWith('-')) return false;
+  return true;
+}
+
+function validateField(input) {
+  const field = input.closest('.field');
+  const name = input.name;
+  let valid = true;
+  if(name === 'prenom' || name === 'nom') valid = isValidName(name);
+  if(name === 'email') valid = isValidEmail();
+  
+  field.classList.remove('has-error');
+  input.classList.remove('valid');
+  if(input.value.trim() === '') return;
+  if(valid) input.classList.add('valid');
+  else field.classList.add('has-error');
+}
+
+document.querySelectorAll('input[name="prenom"], input[name="nom"], input[name="email"]').forEach(el => {
+  el.addEventListener('input', () => { validateField(el); updateProgress(); });
+  el.addEventListener('blur', () => { validateField(el); });
+});
+
+document.querySelectorAll('input:not([name="prenom"]):not([name="nom"]):not([name="email"]), select, textarea').forEach(el => {
+  el.addEventListener('change', updateProgress);
+  el.addEventListener('input', updateProgress);
+});
+
+// ---- Submit ----
+document.getElementById('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  let allValid = true;
+  document.querySelectorAll('input[name="prenom"], input[name="nom"], input[name="email"]').forEach(el => {
+    validateField(el);
+    if(!el.classList.contains('valid')) allValid = false;
+  });
+  if(!isValidPhone()) {
+    phoneInput.closest('.field').classList.add('has-error');
+    phoneInput.focus();
+    allValid = false;
+  }
+  if(!allValid) {
+    const firstError = document.querySelector('.field.has-error input');
+    if(firstError) firstError.focus();
+    return;
+  }
+  const data = new FormData(form);
+  try {
+    const res = await fetch(form.action, { method:'POST', body:data, headers:{'Accept':'application/json'} });
+    if(res.ok) {
+      form.style.display = 'none';
+      document.querySelector('.progress-ring-wrap').style.display = 'none';
+      document.getElementById('success').style.display = 'block';
+    } else { alert('Erreur, réessayez / Error, try again'); }
+  } catch(err) { alert('Erreur réseau / Network error'); }
+});
+</script>
+</body>
+</html>
