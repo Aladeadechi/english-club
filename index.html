@@ -550,7 +550,18 @@
         </select>
       </div>
 
-      <div class="field">
+      <div class="field" style="margin-top:18px">
+        <label class="field-label" data-lang="fr">Accent souhaité *</label>
+        <label class="field-label" data-lang="en" style="display:none">Target accent *</label>
+        <select name="accent" required>
+          <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
+          <option value="us">🇺🇸 Américain</option>
+          <option value="uk">🇬🇧 Britannique</option>
+          <option value="mix">🌍 Mixte / Peu importe</option>
+        </select>
+      </div>
+
+      <div class="field" style="margin-top:18px">
         <label class="field-label" data-lang="fr">Dans quel délai ? *</label>
         <label class="field-label" data-lang="en" style="display:none">Target timeframe? *</label>
         <select name="delai" required>
@@ -622,58 +633,33 @@
       </div>
     </div>
 
-    <!-- 6. Expérience -->
+    <!-- 6. Disponibilité -->
     <div class="card" style="animation-delay:.35s">
       <div class="card-num">6</div>
-      <div class="card-title" data-lang="fr">Expérience</div>
-      <div class="card-title" data-lang="en" style="display:none">Experience</div>
-      <div class="field">
-        <label class="field-label" data-lang="fr">Temps d'étude de l'anglais</label>
-        <label class="field-label" data-lang="en" style="display:none">Time studied English</label>
-        <select name="duree">
-          <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
-          <option value="-1an"><span data-lang="fr">Moins de 1 an</span><span data-lang="en" style="display:none">Less than 1 year</span></option>
-          <option value="1-3ans"><span data-lang="fr">1 à 3 ans</span><span data-lang="en" style="display:none">1 to 3 years</span></option>
-          <option value="3-5ans"><span data-lang="fr">3 à 5 ans</span><span data-lang="en" style="display:none">3 to 5 years</span></option>
-          <option value="+5ans"><span data-lang="fr">Plus de 5 ans</span><span data-lang="en" style="display:none">More than 5 years</span></option>
-        </select>
-      </div>
-      <div class="field">
-        <label class="field-label" data-lang="fr">Où avez-vous étudié ?</label>
-        <label class="field-label" data-lang="en" style="display:none">Where did you study?</label>
-        <div class="choices">
-          <label class="choice"><input type="checkbox" name="ou_etude" value="Ecole"><span class="tick"></span><span class="label-text">🏫 <span data-lang="fr">École</span><span data-lang="en" style="display:none">School</span></span></label>
-          <label class="choice"><input type="checkbox" name="ou_etude" value="Cours"><span class="tick"></span><span class="label-text">👨‍🏫 <span data-lang="fr">Cours / en ligne</span><span data-lang="en" style="display:none">Classes / online</span></span></label>
-          <label class="choice"><input type="checkbox" name="ou_etude" value="Applis"><span class="tick"></span><span class="label-text">📱 <span data-lang="fr">Applis</span><span data-lang="en" style="display:none">Apps</span></span></label>
-          <label class="choice"><input type="checkbox" name="ou_etude" value="VO"><span class="tick"></span><span class="label-text">📺 <span data-lang="fr">Séries / VO</span><span data-lang="en" style="display:none">Series / VO</span></span></label>
-          <label class="choice"><input type="checkbox" name="ou_etude" value="Voyage"><span class="tick"></span><span class="label-text">🌍 <span data-lang="fr">Voyage</span><span data-lang="en" style="display:none">Travel</span></span></label>
-        </div>
-      </div>
-    </div>
-
-    <!-- 7. Disponibilité -->
-    <div class="card" style="animation-delay:.4s">
-      <div class="card-num">7</div>
       <div class="card-title" data-lang="fr">Disponibilité</div>
       <div class="card-title" data-lang="en" style="display:none">Availability</div>
       <div class="field">
-        <label class="field-label" data-lang="fr">Temps par semaine</label>
-        <label class="field-label" data-lang="en" style="display:none">Time per week</label>
-        <select name="temps">
+        <label class="field-label" data-lang="fr">Créneau horaire *</label>
+        <label class="field-label" data-lang="en" style="display:none">Time slot *</label>
+        <select name="creneau" required>
           <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
-          <option value="1-2h"><span data-lang="fr">1 à 2 heures</span><span data-lang="en" style="display:none">1 to 2 hours</span></option>
-          <option value="3-5h"><span data-lang="fr">3 à 5 heures</span><span data-lang="en" style="display:none">3 to 5 hours</span></option>
-          <option value="5-10h"><span data-lang="fr">5 à 10 heures</span><span data-lang="en" style="display:none">5 to 10 hours</span></option>
-          <option value="+10h"><span data-lang="fr">Plus de 10 heures</span><span data-lang="en" style="display:none">More than 10 hours</span></option>
+          <option value="matin" data-lang="fr">🌅 Matinée</option>
+          <option value="matin" data-lang="en" style="display:none">🌅 Morning</option>
+          <option value="apresmidi" data-lang="fr">☀️ Après-midi</option>
+          <option value="apresmidi" data-lang="en" style="display:none">☀️ Afternoon</option>
+          <option value="soir" data-lang="fr">🌙 Soirée</option>
+          <option value="soir" data-lang="en" style="display:none">🌙 Evening</option>
+          <option value="journee" data-lang="fr">🕐 Toute la journée</option>
+          <option value="journee" data-lang="en" style="display:none">🕐 All day</option>
         </select>
       </div>
       <div class="field">
-        <label class="field-label" data-lang="fr">Quand ?</label>
-        <label class="field-label" data-lang="en" style="display:none">When?</label>
+        <label class="field-label" data-lang="fr">Jours préférés</label>
+        <label class="field-label" data-lang="en" style="display:none">Preferred days</label>
         <div class="choices">
-          <label class="choice"><input type="checkbox" name="quand" value="Semaine"><span class="tick"></span><span class="label-text">📅 <span data-lang="fr">En semaine</span><span data-lang="en" style="display:none">Weekdays</span></span></label>
-          <label class="choice"><input type="checkbox" name="quand" value="Weekend"><span class="tick"></span><span class="label-text">🗓️ <span data-lang="fr">Week-end</span><span data-lang="en" style="display:none">Weekend</span></span></label>
-          <label class="choice"><input type="checkbox" name="quand" value="Les deux"><span class="tick"></span><span class="label-text">✅ <span data-lang="fr">Les deux</span><span data-lang="en" style="display:none">Both</span></span></label>
+          <label class="choice"><input type="checkbox" name="jours" value="Semaine"><span class="tick"></span><span class="label-text">📅 <span data-lang="fr">En semaine</span><span data-lang="en" style="display:none">Weekdays</span></span></label>
+          <label class="choice"><input type="checkbox" name="jours" value="Weekend"><span class="tick"></span><span class="label-text">🗓️ <span data-lang="fr">Week-end</span><span data-lang="en" style="display:none">Weekend</span></span></label>
+          <label class="choice"><input type="checkbox" name="jours" value="Les deux"><span class="tick"></span><span class="label-text">✅ <span data-lang="fr">Les deux</span><span data-lang="en" style="display:none">Both</span></span></label>
         </div>
       </div>
     </div>
@@ -802,6 +788,7 @@ function updateProgress() {
   if(isValidName('prenom') && isValidName('nom') && isValidPhone() && isValidEmail()) filled++;
   if(document.querySelector('select[name="niveau"]').value &&
      document.querySelector('select[name="niveau_cible"]').value &&
+     document.querySelector('select[name="accent"]').value &&
      document.querySelector('select[name="delai"]').value) filled++;
   if(document.querySelectorAll('input[name="objectifs"]:checked').length) filled++;
   if(document.querySelectorAll('.popt.selected').length === 4) filled++;
