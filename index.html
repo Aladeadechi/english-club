@@ -504,19 +504,21 @@
       <div class="field">
         <label class="field-label" data-lang="fr">Niveau actuel *</label>
         <label class="field-label" data-lang="en" style="display:none">Current level *</label>
-        <div class="choices">
-          <label class="choice radio"><input type="radio" name="niveau" value="A1" required><span class="tick"></span><span class="label-text" data-lang="fr">A1 — Débutant (quelques mots)</span><span class="label-text" data-lang="en" style="display:none">A1 — Beginner (few words)</span></label>
-          <label class="choice radio"><input type="radio" name="niveau" value="A2"><span class="tick"></span><span class="label-text" data-lang="fr">A2 — Élémentaire (phrases simples)</span><span class="label-text" data-lang="en" style="display:none">A2 — Elementary (simple sentences)</span></label>
-          <label class="choice radio"><input type="radio" name="niveau" value="B1"><span class="tick"></span><span class="label-text" data-lang="fr">B1 — Intermédiaire (voyager, raconter)</span><span class="label-text" data-lang="en" style="display:none">B1 — Intermediate (travel, narrate)</span></label>
-          <label class="choice radio"><input type="radio" name="niveau" value="B2"><span class="tick"></span><span class="label-text" data-lang="fr">B2 — Avancé (aisance, textes complexes)</span><span class="label-text" data-lang="en" style="display:none">B2 — Upper intermediate (fluency, complex texts)</span></label>
-          <label class="choice radio"><input type="radio" name="niveau" value="C1C2"><span class="tick"></span><span class="label-text" data-lang="fr">C1/C2 — Expert (perfectionnement)</span><span class="label-text" data-lang="en" style="display:none">C1/C2 — Expert (refinement)</span></label>
-        </div>
+        <select name="niveau" required>
+          <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
+          <option value="A1">A1 — Débutant</option>
+          <option value="A2">A2 — Élémentaire</option>
+          <option value="B1">B1 — Intermédiaire</option>
+          <option value="B2">B2 — Avancé</option>
+          <option value="C1">C1 — Courant</option>
+          <option value="C2">C2 — Maîtrise complète</option>
+        </select>
       </div>
 
       <div class="field" style="margin-top:18px">
         <label class="field-label" data-lang="fr">Niveau souhaité *</label>
         <label class="field-label" data-lang="en" style="display:none">Target level *</label>
-        <select name="niveau_cible">
+        <select name="niveau_cible" required>
           <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
           <option value="A2">A2 — Élémentaire</option>
           <option value="B1">B1 — Intermédiaire</option>
@@ -529,7 +531,7 @@
       <div class="field">
         <label class="field-label" data-lang="fr">Dans quel délai ? *</label>
         <label class="field-label" data-lang="en" style="display:none">Target timeframe? *</label>
-        <select name="delai">
+        <select name="delai" required>
           <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
           <option value="3mois" data-lang="fr">3 mois</option>
           <option value="3mois" data-lang="en" style="display:none">3 months</option>
@@ -776,7 +778,7 @@ function updateProgress() {
   const total = 9;
   let filled = 0;
   if(isValidName('prenom') && isValidName('nom') && isValidPhone() && isValidEmail()) filled++;
-  if(document.querySelector('input[name="niveau"]:checked') &&
+  if(document.querySelector('select[name="niveau"]').value &&
      document.querySelector('select[name="niveau_cible"]').value &&
      document.querySelector('select[name="delai"]').value) filled++;
   if(document.querySelectorAll('input[name="objectifs"]:checked').length) filled++;
