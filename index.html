@@ -90,24 +90,7 @@
   }
 
   /* ---- Progress ring (bottom-right) ---- */
-  .progress-ring-wrap {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 200;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    padding: 10px 18px;
-    box-shadow: 0 8px 32px rgba(0,0,0,.4);
-    backdrop-filter: blur(12px);
-    background: rgba(24,24,31,.9);
-  }
-  .ring-pct {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--accent2);
-  }
+
 
   /* ---- Validation ---- */
   .error-msg {
@@ -347,9 +330,7 @@
   <p class="sub">Quelques minutes pour mieux vous connaître</p>
 </div>
 
-  <div class="progress-ring-wrap">
-    <span class="ring-pct" id="ringPct">0%</span>
-  </div>
+
 
   <form id="form" action="https://formspree.io/f/xpwdqjdl" method="POST">
 
@@ -597,7 +578,7 @@ phoneInput.addEventListener('input', () => {
   if(formatted !== phoneInput.value) phoneInput.value = formatted;
   fullPhone.value = digits.length === 8 ? '+229' + digits : '';
   validatePhone();
-  updateProgress();
+  
 });
 
 function validatePhone() {
@@ -611,26 +592,6 @@ function validatePhone() {
 
 function isValidPhone() {
   return phoneInput.value.replace(/\D/g, '').length === 8;
-}
-
-// ---- Progress ----
-
-function updateProgress() {
-  const total = 8;
-  let filled = 0;
-  if(isValidName('prenom') && isValidName('nom') && isValidPhone() && isValidEmail()) filled++;
-  if(document.querySelector('select[name="niveau"]').value &&
-     document.querySelector('select[name="niveau_cible"]').value &&
-     document.querySelector('select[name="accent"]').value &&
-     document.querySelector('select[name="delai"]').value) filled++;
-  if(document.querySelectorAll('input[name="objectifs"]:checked').length) filled++;
-  if(document.querySelectorAll('input[name="skills"]:checked').length) filled++;
-  if(document.querySelectorAll('input[name="style"]:checked').length) filled++;
-  if(document.querySelector('select[name="creneau"]').value) filled++;
-  if(document.querySelectorAll('input[name="attentes"]:checked').length) filled++;
-  if(document.querySelector('textarea[name="blocage"]').value.trim().length >= 5) filled++;
-  const pct = Math.min(100, Math.round((filled/total)*100));
-  document.getElementById('ringPct').textContent = pct+'%';
 }
 
 // ---- Validation ----
@@ -658,7 +619,7 @@ emailInput.addEventListener('input', () => {
   if(val !== emailInput.value) emailInput.value = val;
   fullEmail.value = val.length >= 2 ? val + '@gmail.com' : '';
   validateEmailField();
-  updateProgress();
+  
 });
 
 function getEmailError() {
@@ -718,7 +679,7 @@ function validateField(input) {
 }
 
 document.querySelectorAll('input[name="prenom"], input[name="nom"]').forEach(el => {
-  el.addEventListener('input', () => { validateField(el); updateProgress(); });
+  el.addEventListener('input', () => { validateField(el);  });
   el.addEventListener('blur', () => { validateField(el); });
 });
 
@@ -729,7 +690,7 @@ document.querySelectorAll('textarea[name="attentes_autre"], textarea[name="bloca
     field.classList.remove('has-error');
     el.classList.remove('valid');
     if(el.value.trim().length >= 5) el.classList.add('valid');
-    updateProgress();
+    
   });
   el.addEventListener('blur', () => {
     const field = el.closest('.field');
