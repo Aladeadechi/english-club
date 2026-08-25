@@ -488,8 +488,8 @@
         <input type="text" name="email" required inputmode="email" autocomplete="email"
                data-ph-fr="Ex: jean@email.com" data-ph-en="Ex: john@email.com"
                placeholder="Ex: jean@email.com">
-        <div class="error-msg" data-lang="fr">Email invalide (ex: nom@domaine.com)</div>
-        <div class="error-msg" data-lang="en" style="display:none">Invalid email (ex: name@domain.com)</div>
+        <div class="error-msg" data-lang="fr">Email invalide — seuls les @gmail.com sont acceptés</div>
+        <div class="error-msg" data-lang="en" style="display:none">Invalid email — only @gmail.com accepted</div>
       </div>
     </div>
 
@@ -809,12 +809,10 @@ function isValidName(name) {
 function isValidEmail() {
   const v = document.querySelector('input[name="email"]').value.trim();
   if(v.length < 6 || v.length > 254) return false;
-  const re = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9\-]+(\.[a-zA-Z0-9\-]+)*\.[a-zA-Z]{2,5}$/;
+  const re = /^[a-zA-Z0-9._%+\-]+@gmail\.com$/;
   if(!re.test(v)) return false;
   const local = v.split('@')[0];
   if(local.includes('..') || local.startsWith('.') || local.endsWith('.')) return false;
-  const domain = v.split('@')[1];
-  if(domain.startsWith('-') || domain.endsWith('-')) return false;
   return true;
 }
 
