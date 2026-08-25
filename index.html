@@ -297,39 +297,7 @@
   .choice .label-text { color: var(--text2); transition: color .2s; }
 
   /* ---- Priority grid ---- */
-  .priority-grid { display: flex; flex-direction: column; gap: 6px; }
-  .priority-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 14px;
-    background: var(--surface2);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-  }
-  .priority-label { flex: 1; font-size: 14px; font-weight: 500; }
-  .priority-opts { display: flex; gap: 6px; }
-  .popt {
-    width: 34px; height: 34px;
-    border: 1.5px solid var(--border);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--muted);
-    transition: all .2s;
-    background: transparent;
-    font-family: inherit;
-  }
-  .popt:hover { border-color: var(--accent); color: var(--accent); }
-  .popt.selected {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #000;
-  }
+  .priority-grid { display: none; }
 
   /* ---- Submit ---- */
   .submit-wrap { margin-top: 24px; animation: fadeUp .5s .2s ease both; }
@@ -526,7 +494,7 @@
       <div class="card-title" data-lang="fr">Pourquoi apprendre l'anglais ?</div>
       <div class="card-desc" data-lang="fr">Plusieurs choix possibles</div>
       <div class="choices">
-        <label class="choice"><input type="checkbox" name="objectifs" value="Etudes"><span class="tick"></span><span class="label-text">📚 Études / examens</span></label>
+        <label class="choice"><input type="checkbox" name="objectifs" value="Etudes"><span class="tick"></span><span class="label-text">📚 TOEFL / TOEIC / IELTS</span></label>
         <label class="choice"><input type="checkbox" name="objectifs" value="Travail"><span class="tick"></span><span class="label-text">💼 Travail / carrière</span></label>
         <label class="choice"><input type="checkbox" name="objectifs" value="Voyager"><span class="tick"></span><span class="label-text">✈️ Voyager / expatriation</span></label>
         <label class="choice"><input type="checkbox" name="objectifs" value="Culture"><span class="tick"></span><span class="label-text">🎬 Culture (films, musique, VO)</span></label>
@@ -538,18 +506,14 @@
     <!-- 4. Compétences -->
     <div class="card" style="animation-delay:.25s">
       <div class="card-num">4</div>
-      <div class="card-title" data-lang="fr">Compétences — priorités</div>
-      <div class="card-desc" data-lang="fr">Classez 1 à 4 (1 = plus important)</div>
-      <div class="priority-grid">
-        <div class="priority-row"><span class="priority-label">🎧 Listening</span><div class="priority-opts"><button type="button" class="popt" data-skill="listening" data-val="1">1</button><button type="button" class="popt" data-skill="listening" data-val="2">2</button><button type="button" class="popt" data-skill="listening" data-val="3">3</button><button type="button" class="popt" data-skill="listening" data-val="4">4</button></div></div>
-        <div class="priority-row"><span class="priority-label">📖 Reading</span><div class="priority-opts"><button type="button" class="popt" data-skill="reading" data-val="1">1</button><button type="button" class="popt" data-skill="reading" data-val="2">2</button><button type="button" class="popt" data-skill="reading" data-val="3">3</button><button type="button" class="popt" data-skill="reading" data-val="4">4</button></div></div>
-        <div class="priority-row"><span class="priority-label">🗣️ Speaking</span><div class="priority-opts"><button type="button" class="popt" data-skill="speaking" data-val="1">1</button><button type="button" class="popt" data-skill="speaking" data-val="2">2</button><button type="button" class="popt" data-skill="speaking" data-val="3">3</button><button type="button" class="popt" data-skill="speaking" data-val="4">4</button></div></div>
-        <div class="priority-row"><span class="priority-label">✍️ Writing</span><div class="priority-opts"><button type="button" class="popt" data-skill="writing" data-val="1">1</button><button type="button" class="popt" data-skill="writing" data-val="2">2</button><button type="button" class="popt" data-skill="writing" data-val="3">3</button><button type="button" class="popt" data-skill="writing" data-val="4">4</button></div></div>
+      <div class="card-title" data-lang="fr">Compétences à travailler</div>
+      <div class="card-desc" data-lang="fr">Quelles compétences voulez-vous améliorer ?</div>
+      <div class="choices">
+        <label class="choice"><input type="checkbox" name="skills" value="listening"><span class="tick"></span><span class="label-text">🎧 Listening</span></label>
+        <label class="choice"><input type="checkbox" name="skills" value="reading"><span class="tick"></span><span class="label-text">📖 Reading</span></label>
+        <label class="choice"><input type="checkbox" name="skills" value="speaking"><span class="tick"></span><span class="label-text">🗣️ Speaking</span></label>
+        <label class="choice"><input type="checkbox" name="skills" value="writing"><span class="tick"></span><span class="label-text">✍️ Writing</span></label>
       </div>
-      <input type="hidden" name="prio_listening" id="prio_listening">
-      <input type="hidden" name="prio_reading" id="prio_reading">
-      <input type="hidden" name="prio_speaking" id="prio_speaking">
-      <input type="hidden" name="prio_writing" id="prio_writing">
     </div>
 
     <!-- 5. Style -->
@@ -636,15 +600,7 @@ document.querySelectorAll('[data-lang="fr"]').forEach(el => {
 });
 
 // ---- Priority ----
-document.querySelectorAll('.popt').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const s = btn.dataset.skill;
-    document.querySelectorAll(`.popt[data-skill="${s}"]`).forEach(b => b.classList.remove('selected'));
-    btn.classList.add('selected');
-    document.getElementById('prio_'+s).value = btn.dataset.val;
-    updateProgress();
-  });
-});
+// (removed - now using simple checkboxes)
 
 // ---- Phone (auto-format XX XX XX XX, digits only) ----
 const phoneInput = document.getElementById('phoneInput');
@@ -698,7 +654,7 @@ function updateProgress() {
      document.querySelector('select[name="accent"]').value &&
      document.querySelector('select[name="delai"]').value) filled++;
   if(document.querySelectorAll('input[name="objectifs"]:checked').length) filled++;
-  if(document.querySelectorAll('.popt.selected').length === 4) filled++;
+  if(document.querySelectorAll('input[name="skills"]:checked').length) filled++;
   if(document.querySelectorAll('input[name="style"]:checked').length) filled++;
   if(document.querySelector('select[name="creneau"]').value) filled++;
   if(document.querySelectorAll('input[name="attentes"]:checked').length) filled++;
