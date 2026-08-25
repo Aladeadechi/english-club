@@ -526,6 +526,12 @@
       <div class="card-title" data-lang="fr">Pourquoi apprendre l'anglais ?</div>
       <div class="card-desc" data-lang="fr">Plusieurs choix possibles</div>
       <div class="choices">
+        <label class="choice"><input type="checkbox" name="objectifs" value="Etudes"><span class="tick"></span><span class="label-text">📚 Études / examens</span></label>
+        <label class="choice"><input type="checkbox" name="objectifs" value="Travail"><span class="tick"></span><span class="label-text">💼 Travail / carrière</span></label>
+        <label class="choice"><input type="checkbox" name="objectifs" value="Voyager"><span class="tick"></span><span class="label-text">✈️ Voyager / expatriation</span></label>
+        <label class="choice"><input type="checkbox" name="objectifs" value="Culture"><span class="tick"></span><span class="label-text">🎬 Culture (films, musique, VO)</span></label>
+        <label class="choice"><input type="checkbox" name="objectifs" value="Communiquer"><span class="tick"></span><span class="label-text">💬 Communiquer avec des étrangers</span></label>
+        <label class="choice"><input type="checkbox" name="objectifs" value="Confiance"><span class="tick"></span><span class="label-text">🧠 Défi personnel / confiance</span></label>
       </div>
     </div>
 
@@ -535,6 +541,10 @@
       <div class="card-title" data-lang="fr">Compétences — priorités</div>
       <div class="card-desc" data-lang="fr">Classez 1 à 4 (1 = plus important)</div>
       <div class="priority-grid">
+        <div class="priority-row"><span class="priority-label">🎧 Listening</span><div class="priority-opts"><button type="button" class="popt" data-skill="listening" data-val="1">1</button><button type="button" class="popt" data-skill="listening" data-val="2">2</button><button type="button" class="popt" data-skill="listening" data-val="3">3</button><button type="button" class="popt" data-skill="listening" data-val="4">4</button></div></div>
+        <div class="priority-row"><span class="priority-label">📖 Reading</span><div class="priority-opts"><button type="button" class="popt" data-skill="reading" data-val="1">1</button><button type="button" class="popt" data-skill="reading" data-val="2">2</button><button type="button" class="popt" data-skill="reading" data-val="3">3</button><button type="button" class="popt" data-skill="reading" data-val="4">4</button></div></div>
+        <div class="priority-row"><span class="priority-label">🗣️ Speaking</span><div class="priority-opts"><button type="button" class="popt" data-skill="speaking" data-val="1">1</button><button type="button" class="popt" data-skill="speaking" data-val="2">2</button><button type="button" class="popt" data-skill="speaking" data-val="3">3</button><button type="button" class="popt" data-skill="speaking" data-val="4">4</button></div></div>
+        <div class="priority-row"><span class="priority-label">✍️ Writing</span><div class="priority-opts"><button type="button" class="popt" data-skill="writing" data-val="1">1</button><button type="button" class="popt" data-skill="writing" data-val="2">2</button><button type="button" class="popt" data-skill="writing" data-val="3">3</button><button type="button" class="popt" data-skill="writing" data-val="4">4</button></div></div>
       </div>
       <input type="hidden" name="prio_listening" id="prio_listening">
       <input type="hidden" name="prio_reading" id="prio_reading">
@@ -548,6 +558,12 @@
       <div class="card-title" data-lang="fr">Style d'apprentissage</div>
       <div class="card-desc" data-lang="fr">Comment apprenez-vous le mieux ?</div>
       <div class="choices">
+        <label class="choice"><input type="checkbox" name="style" value="Visuel"><span class="tick"></span><span class="label-text">👁️ Visuel (images, vidéos)</span></label>
+        <label class="choice"><input type="checkbox" name="style" value="Auditif"><span class="tick"></span><span class="label-text">👂 Auditif (podcasts, audio)</span></label>
+        <label class="choice"><input type="checkbox" name="style" value="Pratique"><span class="tick"></span><span class="label-text">✋ Pratique (exercices, jeux de rôle)</span></label>
+        <label class="choice"><input type="checkbox" name="style" value="Lecture"><span class="tick"></span><span class="label-text">📝 Lecture / notes</span></label>
+        <label class="choice"><input type="checkbox" name="style" value="Social"><span class="tick"></span><span class="label-text">👥 Social (groupe, discussion)</span></label>
+        <label class="choice"><input type="checkbox" name="style" value="Autonome"><span class="tick"></span><span class="label-text">🧍 Autonome (seul, à mon rythme)</span></label>
       </div>
     </div>
 
@@ -558,35 +574,46 @@
       <div class="field">
         <label class="field-label" data-lang="fr">Créneau horaire *</label>
         <select name="creneau" required>
-          <option value="matin" data-lang="fr">🌅 Matinée</option>
-          <option value="apresmidi" data-lang="fr">☀️ Après-midi</option>
-          <option value="soir" data-lang="fr">🌙 Soirée</option>
-          <option value="journee" data-lang="fr">🕐 Toute la journée</option>
+          <option value="" data-lang="fr">Choisir</option>
+          <option value="matin">🌅 Matinée</option>
+          <option value="apresmidi">☀️ Après-midi</option>
+          <option value="soir">🌙 Soirée</option>
+          <option value="journee">🕐 Toute la journée</option>
         </select>
       </div>
       <div class="field">
         <label class="field-label" data-lang="fr">Jours préférés</label>
         <div class="choices">
+          <label class="choice"><input type="checkbox" name="jours" value="Semaine"><span class="tick"></span><span class="label-text">📅 En semaine</span></label>
+          <label class="choice"><input type="checkbox" name="jours" value="Weekend"><span class="tick"></span><span class="label-text">🗓️ Week-end</span></label>
+          <label class="choice"><input type="checkbox" name="jours" value="Les deux"><span class="tick"></span><span class="label-text">✅ Les deux</span></label>
         </div>
       </div>
     </div>
 
-    <!-- 8. Attentes -->
+    <!-- 7. Attentes -->
     <div class="card" style="animation-delay:.45s">
-      <div class="card-num">8</div>
+      <div class="card-num">7</div>
       <div class="card-title" data-lang="fr">Attentes envers le club</div>
       <div class="card-desc" data-lang="fr">Que voulez-vous y trouver ?</div>
       <div class="choices">
+        <label class="choice"><input type="checkbox" name="attentes" value="Conversation"><span class="tick"></span><span class="label-text">🗣️ Conversation</span></label>
+        <label class="choice"><input type="checkbox" name="attentes" value="Grammaire"><span class="tick"></span><span class="label-text">📐 Grammaire</span></label>
+        <label class="choice"><input type="checkbox" name="attentes" value="Comprehension"><span class="tick"></span><span class="label-text">🎧 Compréhension</span></label>
+        <label class="choice"><input type="checkbox" name="attentes" value="Corrections"><span class="tick"></span><span class="label-text">✅ Corrections</span></label>
+        <label class="choice"><input type="checkbox" name="attentes" value="Ressources"><span class="tick"></span><span class="label-text">📚 Ressources</span></label>
+        <label class="choice"><input type="checkbox" name="attentes" value="Débats"><span class="tick"></span><span class="label-text">💡 Débats</span></label>
+        <label class="choice"><input type="checkbox" name="attentes" value="Jeux"><span class="tick"></span><span class="label-text">🎮 Jeux</span></label>
       </div>
     </div>
 
-    <!-- 9. Blocage -->
+    <!-- 8. Blocage -->
     <div class="card" style="animation-delay:.5s">
-      <div class="card-num">9</div>
+      <div class="card-num">8</div>
       <div class="card-title" data-lang="fr">Votre plus grand blocage</div>
       <div class="card-desc" data-lang="fr">En une phrase</div>
       <div class="field">
-        <textarea name="blocage" data-ph-fr="Ex: J'ai peur de parler, je comprends rien à l'oral..." data-ph-en="Ex: I'm afraid to speak, I don't understand listening..." placeholder="Ex: J'ai peur de parler, je comprends rien à l'oral..."></textarea>
+        <textarea name="blocage" data-ph-fr="Ex: J'ai peur de parler, je comprends rien à l'oral..." placeholder="Ex: J'ai peur de parler, je comprends rien à l'oral..."></textarea>
       </div>
     </div>
 
@@ -663,7 +690,7 @@ ringFill.setAttribute('stroke-dasharray', RING_CIRC);
 ringFill.style.strokeDashoffset = RING_CIRC;
 
 function updateProgress() {
-  const total = 9;
+  const total = 8;
   let filled = 0;
   if(isValidName('prenom') && isValidName('nom') && isValidPhone() && isValidEmail()) filled++;
   if(document.querySelector('select[name="niveau"]').value &&
@@ -673,8 +700,7 @@ function updateProgress() {
   if(document.querySelectorAll('input[name="objectifs"]:checked').length) filled++;
   if(document.querySelectorAll('.popt.selected').length === 4) filled++;
   if(document.querySelectorAll('input[name="style"]:checked').length) filled++;
-  if(document.querySelector('select[name="duree"]').value) filled++;
-  if(document.querySelector('select[name="temps"]').value) filled++;
+  if(document.querySelector('select[name="creneau"]').value) filled++;
   if(document.querySelectorAll('input[name="attentes"]:checked').length) filled++;
   if(document.querySelector('textarea[name="blocage"]').value.trim().length >= 5) filled++;
   const pct = Math.min(100, Math.round((filled/total)*100));
