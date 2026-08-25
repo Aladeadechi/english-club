@@ -562,13 +562,10 @@
       <div class="card-title" data-lang="fr">Attentes envers le club</div>
       <div class="card-desc" data-lang="fr">Que voulez-vous y trouver ?</div>
       <div class="choices">
-        <label class="choice"><input type="checkbox" name="attentes" value="Conversation"><span class="tick"></span><span class="label-text">🗣️ Conversation</span></label>
-        <label class="choice"><input type="checkbox" name="attentes" value="Grammaire"><span class="tick"></span><span class="label-text">📐 Grammaire</span></label>
-        <label class="choice"><input type="checkbox" name="attentes" value="Comprehension"><span class="tick"></span><span class="label-text">🎧 Compréhension</span></label>
+        <label class="choice"><input type="checkbox" name="attentes" value="Grammaire"><span class="tick"></span><span class="label-text">📐 Grammaire / Orthographe</span></label>
         <label class="choice"><input type="checkbox" name="attentes" value="Corrections"><span class="tick"></span><span class="label-text">✅ Corrections</span></label>
         <label class="choice"><input type="checkbox" name="attentes" value="Ressources"><span class="tick"></span><span class="label-text">📚 Ressources</span></label>
         <label class="choice"><input type="checkbox" name="attentes" value="Débats"><span class="tick"></span><span class="label-text">💡 Débats</span></label>
-        <label class="choice"><input type="checkbox" name="attentes" value="Jeux"><span class="tick"></span><span class="label-text">🎮 Jeux</span></label>
       </div>
       <div class="field" style="margin-top:14px">
         <label class="field-label" data-lang="fr">Autre chose à ajouter ?</label>
@@ -647,8 +644,7 @@ function isValidPhone() {
 const RING_R = 24;
 const RING_CIRC = 2 * Math.PI * RING_R;
 const ringFill = document.getElementById('ringFill');
-ringFill.setAttribute('stroke-dasharray', RING_CIRC);
-ringFill.style.strokeDashoffset = RING_CIRC;
+ringFill.setAttribute('stroke-dasharray', `0 ${RING_CIRC}`);
 
 function updateProgress() {
   const total = 8;
@@ -666,7 +662,9 @@ function updateProgress() {
   if(document.querySelector('textarea[name="blocage"]').value.trim().length >= 5) filled++;
   const pct = Math.min(100, Math.round((filled/total)*100));
   document.getElementById('ringPct').textContent = pct+'%';
-  ringFill.style.strokeDashoffset = RING_CIRC - (pct / 100) * RING_CIRC;
+  
+  const visibleLength = (pct / 100) * RING_CIRC;
+  ringFill.setAttribute('stroke-dasharray', `${visibleLength} ${RING_CIRC}`);
   ringFill.style.stroke = 'var(--accent)';
 }
 
