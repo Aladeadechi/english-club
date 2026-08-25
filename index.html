@@ -264,6 +264,11 @@
     white-space: nowrap;
     flex-shrink: 0;
   }
+  .email-suffix {
+    border-left: none;
+    border-right: var(--border);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
   .phone-input {
     flex: 1;
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0 !important;
@@ -485,35 +490,26 @@
       <div class="field">
         <label class="field-label" data-lang="fr">Email *</label>
         <label class="field-label" data-lang="en" style="display:none">Email *</label>
-        <input type="text" name="email" required inputmode="email" autocomplete="email"
-               data-ph-fr="Ex: jean@email.com" data-ph-en="Ex: john@email.com"
-               placeholder="Ex: jean@email.com">
-        <div class="error-msg" data-err-type="Il manque le @" data-lang="fr">Il manque le @</div>
-        <div class="error-msg" data-err-type="Il manque le @" data-lang="en" style="display:none">Missing @</div>
-        <div class="error-msg" data-err-type="Le @ est au début" data-lang="fr">Le @ est au début</div>
-        <div class="error-msg" data-err-type="Le @ est au début" data-lang="en" style="display:none">The @ is at the beginning</div>
-        <div class="error-msg" data-err-type="Il manque le domaine après le @" data-lang="fr">Il manque le domaine après le @</div>
-        <div class="error-msg" data-err-type="Il manque le domaine après le @" data-lang="en" style="display:none">Missing domain after @</div>
-        <div class="error-msg" data-err-type="Il y a plusieurs @" data-lang="fr">Il y a plusieurs @</div>
-        <div class="error-msg" data-err-type="Il y a plusieurs @" data-lang="en" style="display:none">There are multiple @</div>
-        <div class="error-msg" data-err-type="Le point est au début" data-lang="fr">Le point est au début</div>
-        <div class="error-msg" data-err-type="Le point est au début" data-lang="en" style="display:none">The dot is at the beginning</div>
-        <div class="error-msg" data-err-type="Le point est avant le @" data-lang="fr">Le point est avant le @</div>
-        <div class="error-msg" data-err-type="Le point est avant le @" data-lang="en" style="display:none">The dot is before the @</div>
-        <div class="error-msg" data-err-type="Il y a un double point" data-lang="fr">Il y a un double point</div>
-        <div class="error-msg" data-err-type="Il y a un double point" data-lang="en" style="display:none">There is a double dot</div>
-        <div class="error-msg" data-err-type="Il manque le domaine (ex: gmail.com)" data-lang="fr">Il manque le domaine (ex: gmail.com)</div>
-        <div class="error-msg" data-err-type="Il manque le domaine (ex: gmail.com)" data-lang="en" style="display:none">Missing domain (ex: gmail.com)</div>
-        <div class="error-msg" data-err-type="Il manque le point dans le domaine (ex: gmail.com)" data-lang="fr">Il manque le point dans le domaine (ex: gmail.com)</div>
-        <div class="error-msg" data-err-type="Il manque le point dans le domaine (ex: gmail.com)" data-lang="en" style="display:none">Missing dot in domain (ex: gmail.com)</div>
-        <div class="error-msg" data-err-type="Le domaine commence par un point" data-lang="fr">Le domaine commence par un point</div>
-        <div class="error-msg" data-err-type="Le domaine commence par un point" data-lang="en" style="display:none">Domain starts with a dot</div>
-        <div class="error-msg" data-err-type="Le domaine finit par un point" data-lang="fr">Le domaine finit par un point</div>
-        <div class="error-msg" data-err-type="Le domaine finit par un point" data-lang="en" style="display:none">Domain ends with a dot</div>
-        <div class="error-msg" data-err-type="Domaine incomplet — voulez-vous dire gmail.com ?" data-lang="fr">Domaine incomplet — voulez-vous dire gmail.com ?</div>
-        <div class="error-msg" data-err-type="Domaine incomplet — voulez-vous dire gmail.com ?" data-lang="en" style="display:none">Incomplete domain — did you mean gmail.com?</div>
-        <div class="error-msg" data-err-type="Seul gmail.com est accepté" data-lang="fr">Seul gmail.com est accepté</div>
-        <div class="error-msg" data-err-type="Seul gmail.com est accepté" data-lang="en" style="display:none">Only gmail.com accepted</div>
+        <div class="phone-wrap">
+          <input type="text" id="emailInput" name="email_local" class="phone-input"
+                 inputmode="email" autocomplete="email"
+                 data-ph-fr="jean" data-ph-en="john"
+                 placeholder="jean">
+          <span class="phone-prefix email-suffix">@gmail.com</span>
+          <input type="hidden" name="email" id="fullEmail">
+        </div>
+        <div class="error-msg" data-err-type="Trop court" data-lang="fr">Trop court (min. 2 caractères)</div>
+        <div class="error-msg" data-err-type="Trop court" data-lang="en" style="display:none">Too short (min. 2 chars)</div>
+        <div class="error-msg" data-err-type="Trop long" data-lang="fr">Trop long (max. 50 caractères)</div>
+        <div class="error-msg" data-err-type="Trop long" data-lang="en" style="display:none">Too long (max. 50 chars)</div>
+        <div class="error-msg" data-err-type="Caractère interdit" data-lang="fr">Caractère interdit (lettres, chiffres, . _ % + -)</div>
+        <div class="error-msg" data-err-type="Caractère interdit" data-lang="en" style="display:none">Forbidden character (letters, digits, . _ % + -)</div>
+        <div class="error-msg" data-err-type="Double point" data-lang="fr">Double point non autorisé</div>
+        <div class="error-msg" data-err-type="Double point" data-lang="en" style="display:none">Double dot not allowed</div>
+        <div class="error-msg" data-err-type="Point au début" data-lang="fr">Le point est au début</div>
+        <div class="error-msg" data-err-type="Point au début" data-lang="en" style="display:none">The dot is at the beginning</div>
+        <div class="error-msg" data-err-type="Point à la fin" data-lang="fr">Le point est à la fin</div>
+        <div class="error-msg" data-err-type="Point à la fin" data-lang="en" style="display:none">The dot is at the end</div>
         <div class="error-msg" data-default="true" data-lang="fr">Email invalide</div>
         <div class="error-msg" data-default="true" data-lang="en" style="display:none">Invalid email</div>
       </div>
@@ -834,56 +830,55 @@ function isValidName(name) {
   if(v.length < 2 || v.length > 50) return false;
   return /^[a-zA-ZÀ-ÿ]([a-zA-ZÀ-ÿ'\-\s]*[a-zA-ZÀ-ÿ])?$/.test(v);
 }
-function isValidEmail() {
-  const v = document.querySelector('input[name="email"]').value.trim();
-  if(v.length < 6 || v.length > 254) return false;
-  const re = /^[a-zA-Z0-9._%+\-]+@gmail\.com$/;
-  if(!re.test(v)) return false;
-  const local = v.split('@')[0];
-  if(local.includes('..') || local.startsWith('.') || local.endsWith('.')) return false;
-  return true;
-}
+// ---- Email (auto-format, only local part) ----
+const emailInput = document.getElementById('emailInput');
+const fullEmail = document.getElementById('fullEmail');
+
+emailInput.addEventListener('keydown', (e) => {
+  if([8, 46, 9, 27, 13, 37, 38, 39, 40, 35, 36].includes(e.keyCode)) return;
+  // Block @ symbol (already shown) and spaces
+  if(e.key === '@' || e.key === ' ') e.preventDefault();
+});
+
+emailInput.addEventListener('input', () => {
+  let val = emailInput.value.toLowerCase();
+  // Remove any @ and what comes after (in case of paste)
+  val = val.replace(/@.*$/, '');
+  // Remove invalid characters
+  val = val.replace(/[^a-z0-9._%+\-]/g, '');
+  if(val !== emailInput.value) emailInput.value = val;
+  fullEmail.value = val.length >= 2 ? val + '@gmail.com' : '';
+  validateEmailField();
+  updateProgress();
+});
 
 function getEmailError() {
-  const v = document.querySelector('input[name="email"]').value.trim();
+  const v = emailInput.value.trim();
   if(!v) return '';
-  if(!v.includes('@')) return 'Il manque le @';
-  if(v.startsWith('@')) return 'Le @ est au début';
-  if(v.endsWith('@')) return 'Il manque le domaine après le @';
-  const parts = v.split('@');
-  if(parts.length > 2) return 'Il y a plusieurs @';
-  const local = parts[0];
-  const domain = parts[1] || '';
-  if(local.startsWith('.')) return 'Le point est au début';
-  if(local.endsWith('.')) return 'Le point est avant le @';
-  if(local.includes('..')) return 'Il y a un double point';
-  if(!domain) return 'Il manque le domaine (ex: gmail.com)';
-  if(!domain.includes('.')) return 'Il manque le point dans le domaine (ex: gmail.com)';
-  if(domain.startsWith('.')) return 'Le domaine commence par un point';
-  if(domain.endsWith('.')) return 'Le domaine finit par un point';
-  if(domain === 'gmail.com' || domain === 'gmail.co' || domain === 'gmail.c' || domain === 'gmail.') return 'Domaine incomplet — voulez-vous dire gmail.com ?';
-  if(!domain.endsWith('.com') && !domain.endsWith('.fr') && !domain.endsWith('.bj') && !domain.endsWith('.net')) return 'Seul gmail.com est accepté';
-  if(domain !== 'gmail.com') return 'Seul gmail.com est accepté';
+  if(v.length < 2) return 'Trop court';
+  if(v.length > 50) return 'Trop long';
+  if(!/^[a-zA-Z0-9._%+\-]+$/.test(v)) return 'Caractère interdit';
+  if(v.includes('..')) return 'Double point';
+  if(v.startsWith('.')) return 'Point au début';
+  if(v.endsWith('.')) return 'Point à la fin';
   return '';
 }
 
 function validateEmailField() {
-  const input = document.querySelector('input[name="email"]');
-  const field = input.closest('.field');
+  const field = emailInput.closest('.field');
   field.classList.remove('has-error');
-  input.classList.remove('valid');
+  emailInput.classList.remove('valid');
   
   const errorMsg = getEmailError();
   const allErrors = field.querySelectorAll('.error-msg');
   allErrors.forEach(e => e.style.display = 'none');
   
-  if(input.value.trim() === '') return;
+  if(emailInput.value.trim() === '') return;
   
-  if(isValidEmail()) {
-    input.classList.add('valid');
+  if(!errorMsg) {
+    emailInput.classList.add('valid');
   } else {
     field.classList.add('has-error');
-    // Show matching error message or default
     let shown = false;
     for(let e of allErrors) {
       if(e.dataset.errType === errorMsg) { e.style.display = 'block'; shown = true; break; }
@@ -895,12 +890,16 @@ function validateEmailField() {
   }
 }
 
+function isValidEmail() {
+  const v = emailInput.value.trim();
+  return v.length >= 2 && v.length <= 50 && /^[a-zA-Z0-9._%+\-]+$/.test(v);
+}
+
 function validateField(input) {
   const field = input.closest('.field');
   const name = input.name;
   let valid = true;
   if(name === 'prenom' || name === 'nom') valid = isValidName(name);
-  if(name === 'email') valid = isValidEmail();
   
   field.classList.remove('has-error');
   input.classList.remove('valid');
@@ -914,14 +913,6 @@ document.querySelectorAll('input[name="prenom"], input[name="nom"]').forEach(el 
   el.addEventListener('blur', () => { validateField(el); });
 });
 
-document.querySelector('input[name="email"]').addEventListener('input', () => {
-  validateEmailField();
-  updateProgress();
-});
-document.querySelector('input[name="email"]').addEventListener('blur', () => {
-  validateEmailField();
-});
-
 document.querySelectorAll('input:not([name="prenom"]):not([name="nom"]):not([name="email"]), select, textarea').forEach(el => {
   el.addEventListener('change', updateProgress);
   el.addEventListener('input', updateProgress);
@@ -932,15 +923,12 @@ document.getElementById('form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const form = e.target;
   let allValid = true;
-  document.querySelectorAll('input[name="prenom"], input[name="nom"], input[name="email"]').forEach(el => {
+  document.querySelectorAll('input[name="prenom"], input[name="nom"]').forEach(el => {
     validateField(el);
     if(!el.classList.contains('valid')) allValid = false;
   });
-  if(!isValidPhone()) {
-    phoneInput.closest('.field').classList.add('has-error');
-    phoneInput.focus();
-    allValid = false;
-  }
+  validateEmailField();
+  if(!isValidEmail()) allValid = false;
   if(!allValid) {
     const firstError = document.querySelector('.field.has-error input');
     if(firstError) firstError.focus();
