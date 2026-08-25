@@ -518,18 +518,16 @@
     <!-- 2. Mon projet -->
     <div class="card" style="animation-delay:.15s">
       <div class="card-num">2</div>
-      <div class="card-title" data-lang="fr">Mon projet</div>
-      <div class="card-title" data-lang="en" style="display:none">My project</div>
-      <div class="card-desc" data-lang="fr">Mon niveau actuel, mon objectif, mon accent et mon délai</div>
-      <div class="card-desc" data-lang="en" style="display:none">My current level, target, accent and timeframe</div>
+      <div class="card-title" data-lang="fr">Mon projet d'apprentissage</div>
+      <div class="card-title" data-lang="en" style="display:none">My learning project</div>
+      <div class="card-desc" data-lang="fr">Mon niveau actuel, le niveau que je vise, l'accent que je préfère et le délai</div>
+      <div class="card-desc" data-lang="en" style="display:none">My current level, target level, preferred accent and timeframe</div>
 
       <div class="field">
-        <label class="field-label" data-lang="fr">Niveau *</label>
-        <label class="field-label" data-lang="en" style="display:none">Level *</label>
-        <div style="display:flex;gap:12px;align-items:flex-end">
+        <div style="display:flex;gap:12px">
           <div style="flex:1">
-            <label class="field-label" data-lang="fr">Mon niveau actuel</label>
-            <label class="field-label" data-lang="en" style="display:none">My current level</label>
+            <label class="field-label" data-lang="fr">Niveau actuel *</label>
+            <label class="field-label" data-lang="en" style="display:none">Current level *</label>
             <select name="niveau" required>
               <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
               <option value="A1">A1 — Débutant</option>
@@ -541,8 +539,8 @@
             </select>
           </div>
           <div style="flex:1">
-            <label class="field-label" data-lang="fr">Mon objectif *</label>
-            <label class="field-label" data-lang="en" style="display:none">My target *</label>
+            <label class="field-label" data-lang="fr">Niveau visé *</label>
+            <label class="field-label" data-lang="en" style="display:none">Target level *</label>
             <select name="niveau_cible" required>
               <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
               <option value="A2">A2 — Élémentaire</option>
@@ -556,12 +554,10 @@
       </div>
 
       <div class="field" style="margin-top:18px">
-        <label class="field-label" data-lang="fr">Accent *</label>
-        <label class="field-label" data-lang="en" style="display:none">Accent *</label>
-        <div style="display:flex;gap:12px;align-items:flex-end">
+        <div style="display:flex;gap:12px">
           <div style="flex:1">
-            <label class="field-label" data-lang="fr">Mon accent</label>
-            <label class="field-label" data-lang="en" style="display:none">My accent</label>
+            <label class="field-label" data-lang="fr">Accent *</label>
+            <label class="field-label" data-lang="en" style="display:none">Accent *</label>
             <select name="accent" required>
               <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
               <option value="us">🇺🇸 Américain</option>
@@ -570,8 +566,8 @@
             </select>
           </div>
           <div style="flex:1">
-            <label class="field-label" data-lang="fr">Ma durée *</label>
-            <label class="field-label" data-lang="en" style="display:none">My duration *</label>
+            <label class="field-label" data-lang="fr">Durée *</label>
+            <label class="field-label" data-lang="en" style="display:none">Duration *</label>
             <select name="delai" required>
               <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
               <option value="1mois" data-lang="fr">1 mois</option>
