@@ -667,15 +667,7 @@ function updateProgress() {
   const pct = Math.min(100, Math.round((filled/total)*100));
   document.getElementById('ringPct').textContent = pct+'%';
   ringFill.style.strokeDashoffset = RING_CIRC - (pct / 100) * RING_CIRC;
-
-  let ringColor;
-  if      (pct === 0)   ringColor = 'var(--muted)';
-  else if (pct < 34)    ringColor = '#ff6b6b';
-  else if (pct < 67)    ringColor = '#f59e0b';
-  else if (pct < 100)   ringColor = '#3b82f6';
-  else                  ringColor = '#4ade80';
-  ringFill.style.stroke = ringColor;
-  document.getElementById('ringPct').style.color = ringColor;
+  ringFill.style.stroke = 'var(--accent)';
 }
 
 // ---- Validation ----
