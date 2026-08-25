@@ -547,11 +547,12 @@
       </div>
       <div class="field">
         <label class="field-label" data-lang="fr">Jours préférés</label>
-        <div class="choices">
-          <label class="choice"><input type="checkbox" name="jours" value="Semaine"><span class="tick"></span><span class="label-text">📅 En semaine</span></label>
-          <label class="choice"><input type="checkbox" name="jours" value="Weekend"><span class="tick"></span><span class="label-text">🗓️ Week-end</span></label>
-          <label class="choice"><input type="checkbox" name="jours" value="Les deux"><span class="tick"></span><span class="label-text">✅ Les deux</span></label>
-        </div>
+        <select name="jours">
+          <option value="" data-lang="fr">Choisir</option>
+          <option value="semaine">📅 En semaine</option>
+          <option value="weekend">🗓️ Week-end</option>
+          <option value="lesdeux">✅ Les deux</option>
+        </select>
       </div>
     </div>
 
