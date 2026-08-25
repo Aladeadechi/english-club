@@ -524,59 +524,53 @@
       <div class="card-desc" data-lang="en" style="display:none">Your starting point, your target and your deadline</div>
 
       <div class="field">
-        <label class="field-label" data-lang="fr">Niveau actuel *</label>
-        <label class="field-label" data-lang="en" style="display:none">Current level *</label>
-        <select name="niveau" required>
-          <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
-          <option value="A1">A1 — Débutant</option>
-          <option value="A2">A2 — Élémentaire</option>
-          <option value="B1">B1 — Intermédiaire</option>
-          <option value="B2">B2 — Avancé</option>
-          <option value="C1">C1 — Courant</option>
-          <option value="C2">C2 — Maîtrise complète</option>
-        </select>
-      </div>
-
-      <div class="field" style="margin-top:18px">
-        <label class="field-label" data-lang="fr">Niveau souhaité *</label>
-        <label class="field-label" data-lang="en" style="display:none">Target level *</label>
-        <select name="niveau_cible" required>
-          <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
-          <option value="A2">A2 — Élémentaire</option>
-          <option value="B1">B1 — Intermédiaire</option>
-          <option value="B2">B2 — Avancé</option>
-          <option value="C1">C1 — Courant</option>
-          <option value="C2">C2 — Maîtrise complète</option>
-        </select>
+        <label class="field-label" data-lang="fr">Niveau *</label>
+        <label class="field-label" data-lang="en" style="display:none">Level *</label>
+        <div style="display:flex;gap:12px">
+          <select name="niveau" required style="flex:1">
+            <option value="">— <span data-lang="fr">Actuel</span><span data-lang="en" style="display:none">Current</span> —</option>
+            <option value="A1">A1 — Débutant</option>
+            <option value="A2">A2 — Élémentaire</option>
+            <option value="B1">B1 — Intermédiaire</option>
+            <option value="B2">B2 — Avancé</option>
+            <option value="C1">C1 — Courant</option>
+            <option value="C2">C2 — Maîtrise complète</option>
+          </select>
+          <select name="niveau_cible" required style="flex:1">
+            <option value="">— <span data-lang="fr">Souhaité</span><span data-lang="en" style="display:none">Target</span> —</option>
+            <option value="A2">A2 — Élémentaire</option>
+            <option value="B1">B1 — Intermédiaire</option>
+            <option value="B2">B2 — Avancé</option>
+            <option value="C1">C1 — Courant</option>
+            <option value="C2">C2 — Maîtrise complète</option>
+          </select>
+        </div>
       </div>
 
       <div class="field" style="margin-top:18px">
         <label class="field-label" data-lang="fr">Accent souhaité *</label>
         <label class="field-label" data-lang="en" style="display:none">Target accent *</label>
-        <select name="accent" required>
-          <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
-          <option value="us">🇺🇸 Américain</option>
-          <option value="uk">🇬🇧 Britannique</option>
-          <option value="mix">🌍 Mixte / Peu importe</option>
-        </select>
-      </div>
-
-      <div class="field" style="margin-top:18px">
-        <label class="field-label" data-lang="fr">Dans quel délai ? *</label>
-        <label class="field-label" data-lang="en" style="display:none">Target timeframe? *</label>
-        <select name="delai" required>
-          <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
-          <option value="3mois" data-lang="fr">3 mois</option>
-          <option value="3mois" data-lang="en" style="display:none">3 months</option>
-          <option value="6mois" data-lang="fr">6 mois</option>
-          <option value="6mois" data-lang="en" style="display:none">6 months</option>
-          <option value="1an" data-lang="fr">1 an</option>
-          <option value="1an" data-lang="en" style="display:none">1 year</option>
-          <option value="2ans" data-lang="fr">2 ans</option>
-          <option value="2ans" data-lang="en" style="display:none">2 years</option>
-          <option value="sanslimite" data-lang="fr">Sans délai précis</option>
-          <option value="sanslimite" data-lang="en" style="display:none">No specific deadline</option>
-        </select>
+        <div style="display:flex;gap:12px">
+          <select name="accent" required style="flex:1">
+            <option value="">— <span data-lang="fr">Choisir</span><span data-lang="en" style="display:none">Select</span> —</option>
+            <option value="us">🇺🇸 Américain</option>
+            <option value="uk">🇬🇧 Britannique</option>
+            <option value="mix">🌍 Mixte / Peu importe</option>
+          </select>
+          <select name="delai" required style="flex:1">
+            <option value="">— <span data-lang="fr">Délai</span><span data-lang="en" style="display:none">Timeframe</span> —</option>
+            <option value="1mois" data-lang="fr">1 mois</option>
+            <option value="1mois" data-lang="en" style="display:none">1 month</option>
+            <option value="3mois" data-lang="fr">3 mois</option>
+            <option value="3mois" data-lang="en" style="display:none">3 months</option>
+            <option value="6mois" data-lang="fr">6 mois</option>
+            <option value="6mois" data-lang="en" style="display:none">6 months</option>
+            <option value="1an" data-lang="fr">1 an</option>
+            <option value="1an" data-lang="en" style="display:none">1 year</option>
+            <option value="sanslimite" data-lang="fr">Sans délai précis</option>
+            <option value="sanslimite" data-lang="en" style="display:none">No specific deadline</option>
+          </select>
+        </div>
       </div>
     </div>
 
