@@ -488,8 +488,34 @@
         <input type="text" name="email" required inputmode="email" autocomplete="email"
                data-ph-fr="Ex: jean@email.com" data-ph-en="Ex: john@email.com"
                placeholder="Ex: jean@email.com">
-        <div class="error-msg" data-lang="fr">Email invalide — seuls les @gmail.com sont acceptés</div>
-        <div class="error-msg" data-lang="en" style="display:none">Invalid email — only @gmail.com accepted</div>
+        <div class="error-msg" data-err-type="Il manque le @" data-lang="fr">Il manque le @</div>
+        <div class="error-msg" data-err-type="Il manque le @" data-lang="en" style="display:none">Missing @</div>
+        <div class="error-msg" data-err-type="Le @ est au début" data-lang="fr">Le @ est au début</div>
+        <div class="error-msg" data-err-type="Le @ est au début" data-lang="en" style="display:none">The @ is at the beginning</div>
+        <div class="error-msg" data-err-type="Il manque le domaine après le @" data-lang="fr">Il manque le domaine après le @</div>
+        <div class="error-msg" data-err-type="Il manque le domaine après le @" data-lang="en" style="display:none">Missing domain after @</div>
+        <div class="error-msg" data-err-type="Il y a plusieurs @" data-lang="fr">Il y a plusieurs @</div>
+        <div class="error-msg" data-err-type="Il y a plusieurs @" data-lang="en" style="display:none">There are multiple @</div>
+        <div class="error-msg" data-err-type="Le point est au début" data-lang="fr">Le point est au début</div>
+        <div class="error-msg" data-err-type="Le point est au début" data-lang="en" style="display:none">The dot is at the beginning</div>
+        <div class="error-msg" data-err-type="Le point est avant le @" data-lang="fr">Le point est avant le @</div>
+        <div class="error-msg" data-err-type="Le point est avant le @" data-lang="en" style="display:none">The dot is before the @</div>
+        <div class="error-msg" data-err-type="Il y a un double point" data-lang="fr">Il y a un double point</div>
+        <div class="error-msg" data-err-type="Il y a un double point" data-lang="en" style="display:none">There is a double dot</div>
+        <div class="error-msg" data-err-type="Il manque le domaine (ex: gmail.com)" data-lang="fr">Il manque le domaine (ex: gmail.com)</div>
+        <div class="error-msg" data-err-type="Il manque le domaine (ex: gmail.com)" data-lang="en" style="display:none">Missing domain (ex: gmail.com)</div>
+        <div class="error-msg" data-err-type="Il manque le point dans le domaine (ex: gmail.com)" data-lang="fr">Il manque le point dans le domaine (ex: gmail.com)</div>
+        <div class="error-msg" data-err-type="Il manque le point dans le domaine (ex: gmail.com)" data-lang="en" style="display:none">Missing dot in domain (ex: gmail.com)</div>
+        <div class="error-msg" data-err-type="Le domaine commence par un point" data-lang="fr">Le domaine commence par un point</div>
+        <div class="error-msg" data-err-type="Le domaine commence par un point" data-lang="en" style="display:none">Domain starts with a dot</div>
+        <div class="error-msg" data-err-type="Le domaine finit par un point" data-lang="fr">Le domaine finit par un point</div>
+        <div class="error-msg" data-err-type="Le domaine finit par un point" data-lang="en" style="display:none">Domain ends with a dot</div>
+        <div class="error-msg" data-err-type="Domaine incomplet — voulez-vous dire gmail.com ?" data-lang="fr">Domaine incomplet — voulez-vous dire gmail.com ?</div>
+        <div class="error-msg" data-err-type="Domaine incomplet — voulez-vous dire gmail.com ?" data-lang="en" style="display:none">Incomplete domain — did you mean gmail.com?</div>
+        <div class="error-msg" data-err-type="Seul gmail.com est accepté" data-lang="fr">Seul gmail.com est accepté</div>
+        <div class="error-msg" data-err-type="Seul gmail.com est accepté" data-lang="en" style="display:none">Only gmail.com accepted</div>
+        <div class="error-msg" data-default="true" data-lang="fr">Email invalide</div>
+        <div class="error-msg" data-default="true" data-lang="en" style="display:none">Invalid email</div>
       </div>
     </div>
 
@@ -818,6 +844,57 @@ function isValidEmail() {
   return true;
 }
 
+function getEmailError() {
+  const v = document.querySelector('input[name="email"]').value.trim();
+  if(!v) return '';
+  if(!v.includes('@')) return 'Il manque le @';
+  if(v.startsWith('@')) return 'Le @ est au début';
+  if(v.endsWith('@')) return 'Il manque le domaine après le @';
+  const parts = v.split('@');
+  if(parts.length > 2) return 'Il y a plusieurs @';
+  const local = parts[0];
+  const domain = parts[1] || '';
+  if(local.startsWith('.')) return 'Le point est au début';
+  if(local.endsWith('.')) return 'Le point est avant le @';
+  if(local.includes('..')) return 'Il y a un double point';
+  if(!domain) return 'Il manque le domaine (ex: gmail.com)';
+  if(!domain.includes('.')) return 'Il manque le point dans le domaine (ex: gmail.com)';
+  if(domain.startsWith('.')) return 'Le domaine commence par un point';
+  if(domain.endsWith('.')) return 'Le domaine finit par un point';
+  if(domain === 'gmail.com' || domain === 'gmail.co' || domain === 'gmail.c' || domain === 'gmail.') return 'Domaine incomplet — voulez-vous dire gmail.com ?';
+  if(!domain.endsWith('.com') && !domain.endsWith('.fr') && !domain.endsWith('.bj') && !domain.endsWith('.net')) return 'Seul gmail.com est accepté';
+  if(domain !== 'gmail.com') return 'Seul gmail.com est accepté';
+  return '';
+}
+
+function validateEmailField() {
+  const input = document.querySelector('input[name="email"]');
+  const field = input.closest('.field');
+  field.classList.remove('has-error');
+  input.classList.remove('valid');
+  
+  const errorMsg = getEmailError();
+  const allErrors = field.querySelectorAll('.error-msg');
+  allErrors.forEach(e => e.style.display = 'none');
+  
+  if(input.value.trim() === '') return;
+  
+  if(isValidEmail()) {
+    input.classList.add('valid');
+  } else {
+    field.classList.add('has-error');
+    // Show matching error message or default
+    let shown = false;
+    for(let e of allErrors) {
+      if(e.dataset.errType === errorMsg) { e.style.display = 'block'; shown = true; break; }
+    }
+    if(!shown) {
+      const defaultMsg = field.querySelector('.error-msg[data-default="true"]');
+      if(defaultMsg) defaultMsg.style.display = 'block';
+    }
+  }
+}
+
 function validateField(input) {
   const field = input.closest('.field');
   const name = input.name;
@@ -832,9 +909,17 @@ function validateField(input) {
   else field.classList.add('has-error');
 }
 
-document.querySelectorAll('input[name="prenom"], input[name="nom"], input[name="email"]').forEach(el => {
+document.querySelectorAll('input[name="prenom"], input[name="nom"]').forEach(el => {
   el.addEventListener('input', () => { validateField(el); updateProgress(); });
   el.addEventListener('blur', () => { validateField(el); });
+});
+
+document.querySelector('input[name="email"]').addEventListener('input', () => {
+  validateEmailField();
+  updateProgress();
+});
+document.querySelector('input[name="email"]').addEventListener('blur', () => {
+  validateEmailField();
 });
 
 document.querySelectorAll('input:not([name="prenom"]):not([name="nom"]):not([name="email"]), select, textarea').forEach(el => {
