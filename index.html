@@ -701,8 +701,8 @@ document.querySelectorAll('textarea[name="attentes_autre"], textarea[name="bloca
 });
 
 document.querySelectorAll('input:not([name="prenom"]):not([name="nom"]):not([name="email"]), select, textarea').forEach(el => {
-  el.addEventListener('change', updateProgress);
-  el.addEventListener('input', updateProgress);
+  el.addEventListener('change', () => {});
+  el.addEventListener('input', () => {});
 });
 
 // ---- Submit ----
@@ -738,7 +738,7 @@ document.getElementById('form').addEventListener('submit', async (e) => {
     const res = await fetch(form.action, { method:'POST', body:data, headers:{'Accept':'application/json'} });
     if(res.ok) {
       form.style.display = 'none';
-      document.querySelector('.progress-ring-wrap').style.display = 'none';
+      
       document.getElementById('success').style.display = 'block';
     } else { alert('Erreur, réessayez / Error, try again'); }
   } catch(err) { alert('Erreur réseau / Network error'); }
