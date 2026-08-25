@@ -603,6 +603,11 @@
 </div>
 
 <script>
+// ---- Initial render (French only) ----
+document.querySelectorAll('[data-lang="fr"]').forEach(el => {
+  el.style.display = '';
+});
+
 // ---- Priority ----
 document.querySelectorAll('.popt').forEach(btn => {
   btn.addEventListener('click', () => {
